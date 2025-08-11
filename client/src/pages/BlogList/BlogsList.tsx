@@ -38,7 +38,7 @@ export default function BlogsList({ edit }: BlogListProps) {
     const fetchBlogs = async (page) => {
         try {
             const response = await axios.get(
-                `http://localhost:3000/api/blog/limit?page=${page}&limit=${blogsPerPage}`
+                `/api/blog/limit?page=${page}&limit=${blogsPerPage}`
             );
             setBlogs(response.data.blogs);
             setTotalPages(response.data.totalPages);
@@ -51,9 +51,7 @@ export default function BlogsList({ edit }: BlogListProps) {
     const fetchSearchResults = async (query) => {
         if (!searchQuery.trim()) return; // Prevent empty search
         try {
-            const response = await axios.get(
-                `http://localhost:3000/api/blog/search?q=${query}`
-            );
+            const response = await axios.get(`/api/blog/search?q=${query}`);
             setSearchResults(response.data);
             setIsSearching(true);
         } catch (error) {

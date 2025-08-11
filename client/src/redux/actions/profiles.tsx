@@ -21,7 +21,7 @@ export const getCurrentProfile = () => async (dispatch) => {
     dispatch(getUserProfileStart());
 
     try {
-        const res = await axios.get('http://localhost:3000/api/profile/me');
+        const res = await axios.get('/api/profile/me');
 
         dispatch(getUserProfileSuccess(res.data));
 
@@ -38,10 +38,9 @@ export const updateProfile = (profileInfo) => async (dispatch) => {
     }
     dispatch(updateUserProfileStart());
     try {
-        const res = await axios.put(
-            'http://localhost:3000/api/profile/updateprofile',
-            { ...profileInfo }
-        );
+        const res = await axios.put('/api/profile/updateprofile', {
+            ...profileInfo,
+        });
         dispatch(updateUserProfileSuccess(res.data));
 
         notifications.show({
@@ -68,7 +67,7 @@ export const updateProfile = (profileInfo) => async (dispatch) => {
 
 export const getProfileByID = (id) => async (dispatch) => {
     try {
-        const res = await axios.get(`http://localhost:3000/api/profile/${id}`);
+        const res = await axios.get(`/api/profile/${id}`);
 
         return res.data;
     } catch (err) {

@@ -62,13 +62,9 @@ export default function CreateBlog() {
         );
 
         try {
-            const res = await axios.post(
-                'http://localhost:3000/api/blog/createBlog',
-                formDataObj,
-                {
-                    headers: { 'Content-Type': 'multipart/form-data' },
-                }
-            );
+            const res = await axios.post('/api/blog/createBlog', formDataObj, {
+                headers: { 'Content-Type': 'multipart/form-data' },
+            });
 
             setMessage('Blog created successfully!');
             setFormData({

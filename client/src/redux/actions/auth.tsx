@@ -19,10 +19,7 @@ export const userLogin = (formData) => async (dispatch) => {
     dispatch(signInStart());
 
     try {
-        const res = await axios.post(
-            'http://localhost:3000/api/user/login',
-            formData
-        );
+        const res = await axios.post('/api/user/login', formData);
         dispatch(signInSuccess(res.data));
     } catch (err) {
         const errors = err.response.data.errors;
@@ -38,7 +35,7 @@ export const loadUser = () => async (dispatch) => {
     dispatch(getUserStart());
 
     try {
-        const res = await axios.get('http://localhost:3000/api/user');
+        const res = await axios.get('/api/user');
 
         res.data === null
             ? dispatch(getUserFailure())
@@ -62,10 +59,7 @@ export const userRegister = (formdata) => async (dispatch) => {
     dispatch(userRegisterStart());
 
     try {
-        const res = await axios.post(
-            'http://localhost:3000/api/auth/register',
-            formdata
-        );
+        const res = await axios.post('/api/auth/register', formdata);
         dispatch(userRegisterSuccess(res.data));
         dispatch(loadUser());
     } catch (err) {

@@ -26,9 +26,7 @@ export const getRecentBlogs = () => async (dispatch) => {
     dispatch(getRecentBlogsStart());
 
     try {
-        const res = await axios.get(
-            'http://localhost:3000/api/blog/getrecentblogs/'
-        );
+        const res = await axios.get('/api/blog/getrecentblogs/');
 
         dispatch(getRecentBlogsSuccess(res.data));
 
@@ -44,7 +42,7 @@ export const getAllBlogs = () => async (dispatch) => {
     dispatch(getBlogsStart());
 
     try {
-        const res = await axios.get('http://localhost:3000/api/blog/');
+        const res = await axios.get('/api/blog/');
 
         dispatch(getBlogsSuccess(res.data));
 
@@ -59,7 +57,7 @@ export const getAllBlogs = () => async (dispatch) => {
 //Used for Home page hero
 export const getRecentThought = async () => {
     try {
-        const res = await axios.get('http://localhost:3000/api/blog/thought');
+        const res = await axios.get('/api/blog/thought');
 
         return res.data;
     } catch (err) {
@@ -71,7 +69,7 @@ export const getRecentThought = async () => {
 export const getSingleBlogById = (blogId) => async (dispatch) => {
     dispatch(getSingleBlogStart());
     try {
-        const res = await axios.get(`http://localhost:3000/api/blog/${blogId}`);
+        const res = await axios.get(`/api/blog/${blogId}`);
         dispatch(getSingleBlogSuccess(res.data));
         return res.data;
     } catch (err) {
@@ -82,9 +80,7 @@ export const getSingleBlogById = (blogId) => async (dispatch) => {
 
 export const getRandomBlogs = async () => {
     try {
-        const res = await axios.get(
-            'http://localhost:3000/api/blog/random/list'
-        );
+        const res = await axios.get('/api/blog/random/list');
         return res.data;
     } catch (error) {
         console.error('Error fetching random blogs:', error);
@@ -98,9 +94,7 @@ export const checkLikes = async (blogId) => {
         setAuthToken(localStorage.token);
     }
     try {
-        const res = await axios.get(
-            `http://localhost:3000/api/blog/checklike/${blogId}`
-        );
+        const res = await axios.get(`/api/blog/checklike/${blogId}`);
 
         return res.data;
     } catch (err) {
@@ -120,7 +114,7 @@ export const likeButton = (blogId, selection) => async (dispatch) => {
     dispatch(likeBlogStart());
     try {
         const res = await axios.put(
-            `http://localhost:3000/api/blog/likeblog/${blogId}/${selection}`
+            `/api/blog/likeblog/${blogId}/${selection}`
         );
 
         dispatch(likeBlogSuccess(res.data));
@@ -142,10 +136,9 @@ export const addComment = (blogId, commentData) => async (dispatch) => {
 
     dispatch(addCommentStart());
     try {
-        const res = await axios.post(
-            `http://localhost:3000/api/blog/commentblog/${blogId}`,
-            { commentData }
-        );
+        const res = await axios.post(`/api/blog/commentblog/${blogId}`, {
+            commentData,
+        });
 
         dispatch(addCommentSuccess(res.data));
         return res.data;
@@ -167,7 +160,7 @@ export const deleteComment = (blogId, commentId) => async (dispatch) => {
     dispatch(deleteCommentStart());
     try {
         const res = await axios.delete(
-            `http://localhost:3000/api/blog/deletecomment/${blogId}/${commentId}`
+            `/api/blog/deletecomment/${blogId}/${commentId}`
         );
 
         dispatch(deleteCommentSuccess(res.data));

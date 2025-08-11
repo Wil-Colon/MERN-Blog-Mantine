@@ -26,9 +26,7 @@ export default function EditBlog() {
     useEffect(() => {
         const fetchBlog = async () => {
             try {
-                const { data } = await axios.get(
-                    `http://localhost:3000/api/blog/${id}`
-                );
+                const { data } = await axios.get(`/api/blog/${id}`);
                 setFormData({
                     type: data.type,
                     userName: data.userName,
@@ -53,9 +51,7 @@ export default function EditBlog() {
         if (!confirm) return;
 
         try {
-            await axios.delete(
-                `http://localhost:3000/api/blog/deleteblog/${id}`
-            );
+            await axios.delete(`/api/blog/deleteblog/${id}`);
             setMessage('Blog deleted successfully.');
             setTimeout(() => {
                 navigate('/admin/blog'); // or use navigate('/')
@@ -97,7 +93,7 @@ export default function EditBlog() {
         const fileData = new FormData();
         fileData.append('image', file);
         const { data } = await axios.post(
-            'http://localhost:3000/api/blog/updateandupload',
+            '/api/blog/updateandupload',
             fileData,
             {
                 headers: { 'Content-Type': 'multipart/form-data' },
@@ -134,7 +130,7 @@ export default function EditBlog() {
             };
 
             const { data } = await axios.put(
-                `http://localhost:3000/api/blog/updateblog/${id}`,
+                `/api/blog/updateblog/${id}`,
                 updated
             );
             setMessage(data.message);
