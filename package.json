@@ -9,7 +9,7 @@
         "test": "echo \"Error: no test specified\" && exit 1",
         "dev": "concurrently \"npm run dev --prefix client\" \"npm run server\" ",
         "start": "node api/index.js",
-        "build": "npm ci && npm run build"
+        "build": "NPM_CONFIG_PRODUCTION=false npm ci && npm --prefix client run build"
     },
     "repository": {
         "type": "git",
