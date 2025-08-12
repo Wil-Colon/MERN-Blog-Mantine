@@ -8,7 +8,8 @@
         "client": "npm run dev --prefix client",
         "test": "echo \"Error: no test specified\" && exit 1",
         "dev": "concurrently \"npm run dev --prefix client\" \"npm run server\" ",
-        "start": "node api/index.js"
+        "start": "node api/index.js",
+        "build": "npm run build --prefix client"
     },
     "repository": {
         "type": "git",
