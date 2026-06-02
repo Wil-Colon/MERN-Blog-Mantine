@@ -124,6 +124,25 @@ exports.getRandomBlogs = async (req, res) => {
     }
 };
 
+//Get blogs by type "blog" and "thought"
+//api/blog/blogcount
+exports.getBlogCountByType = async (req, res) => {
+    try {
+        const totalBlogs = await Blog.countDocuments({ type: 'blog' });
+
+        const totalThoughts = await Blog.countDocuments({ type: 'thought' });
+
+        res.json({
+            totalBlogs,
+            totalThoughts,
+        });
+    } catch (err) {
+        return res.status(400).json({
+            errors: [{ msg: 'Blog server error' }],
+        });
+    }
+};
+
 //PRIVATE AUTH
 //Create Blog
 //POST /api/blog/createblog

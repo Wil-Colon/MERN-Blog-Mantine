@@ -21,6 +21,7 @@ const {
     searchBlogs,
     getRecentBlogs,
     updateandupload,
+    getBlogCountByType,
 } = require('../controllers/blog.controller');
 
 //GET All blogs
@@ -41,6 +42,10 @@ router.get('/limit', getLimitedBlogs);
 //Get 6 Blogs for /blogs page pagination
 //GET api/blog/limit/
 router.get('/search', searchBlogs);
+
+//Get blogs by type "blog" and "thought"
+//api/blog/blogcount
+router.get('/getblogcountbytype', getBlogCountByType);
 
 //Get single Blog by ID
 //api/blog/:id

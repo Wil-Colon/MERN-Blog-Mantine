@@ -1,12 +1,13 @@
 import './header.scss';
-import { Flex, Image } from '@mantine/core';
+import { Flex } from '@mantine/core';
 import DarkModeBtn from '../Buttons/DarkModeBtn/DarkModeBtn';
 import HeaderButtons from '../Buttons/HeaderButtons/HeaderButtons';
 import { Link, useLocation } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import type { RootState } from '../../redux/store';
-import { Fragment } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { logOut } from '../../redux/actions/auth';
+import { getBlogCountByType } from '../../redux/actions/blog';
 
 export default function Header() {
     const path = useLocation();
@@ -14,6 +15,15 @@ export default function Header() {
     const isLoggedIn = useSelector(
         (state: RootState) => state.user.currentUser
     );
+    const [blogCountByType, setBlogCountByType] = useState(null);
+
+    useEffect(() => {
+        const fetchBlogCountByType = async () => {
+            const res = await getBlogCountByType();
+            setBlogCountByType(res);
+        };
+        fetchBlogCountByType();
+    }, []);
 
     const register = (
         <Link
@@ -48,9 +58,11 @@ export default function Header() {
                         Gilberto <span>Angling</span>
                     </div>
                     <div className="top-container__left-text">
-                        <span>Blog Posts: Num</span>
+                        <span>Blog Posts: {blogCountByType.totalBlogs}</span>
 
-                        <span>Thought Posts: Num</span>
+                        <span>
+                            Thought Posts: {blogCountByType.totalThoughts}
+                        </span>
                     </div>
                 </div>
 

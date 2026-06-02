@@ -178,3 +178,14 @@ export const deleteComment = (blogId, commentId) => async (dispatch) => {
         return errors;
     }
 };
+
+export const getBlogCountByType = async () => {
+    try {
+        const res = await axios.get(
+            'http://localhost:3000/api/blog/getblogcountbytype'
+        );
+        return res.data;
+    } catch (error) {
+        console.error('Error fetching random blogs:', error);
+    }
+};
